@@ -1,2 +1,2 @@
 Welcome to the MultiWorld-Utilities wiki!
-Temp page while I figure things out
+There might be helpful stuff in the navbar to the right.
