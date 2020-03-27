@@ -1,6 +1,6 @@
-# General
 If you just want to play and there is a [compiled version](https://github.com/Berserker66/MultiWorld-Utilities/releases) available, use that version. These steps are for developers.
 
+# General
 What you'll need:
  * Python 3.7+
  * A C compiler
