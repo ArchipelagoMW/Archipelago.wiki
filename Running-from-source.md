@@ -5,6 +5,8 @@ What you'll need:
  * Python 3.7+
  * A C compiler
 
+Then run any of the starting points, like MultiMystery and the included ModuleUpdater should prompt to install or update the required modules and after pressing enter proceed to install everything automatically. After this, you should be able to run the programs
+
 ## Windows
 Recommended steps
  * Download and install [Python](https://www.python.org/ftp/python/3.8.2/python-3.8.2-amd64.exe), make sure to install it with pip included
