@@ -5,7 +5,7 @@ What you'll need:
  * Python 3.7+
  * A C compiler
 
-Then run any of the starting points, like MultiMystery and the included ModuleUpdater should prompt to install or update the required modules and after pressing enter proceed to install everything automatically. After this, you should be able to run the programs
+Then run any of the starting points, like MultiClient and the included ModuleUpdater should prompt to install or update the required modules and after pressing enter proceed to install everything automatically. After this, you should be able to run the programs
 
 ## Windows
 Recommended steps
