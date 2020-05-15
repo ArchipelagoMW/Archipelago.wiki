@@ -1,5 +1,6 @@
 ## Using a Berserker Multiworld Binary Patch file (.bmbp)
  * Make sure your `Zelda no Densetsu - Kamigami no Triforce (Japan).sfc` file is in the root folder of the program (next to MultiClient), or its location is correctly configured in `host.yaml`
+   * If you used the setup, then it made sure of that for you.
  * Make sure the patch file is extracted from any archive it might have come from
  * 3 Ways of getting the rom:
    * Drag and Drop the patch file onto MultiClient
