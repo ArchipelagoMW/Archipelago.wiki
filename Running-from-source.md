@@ -1,4 +1,4 @@
-If you just want to play and there is a [compiled version](https://github.com/Berserker66/MultiWorld-Utilities/releases) available, use that version. These steps are for developers.
+If you just want to play and there is a [compiled version](https://github.com/Berserker66/MultiWorld-Utilities/releases) available, use that version. These steps are for developers or platforms without compiled releases available.
 
 # General
 What you'll need:
