@@ -6,7 +6,7 @@ What you'll need:
    * with pip, which depending on platform may have to be installed separately
  * A C compiler
 
-Then run any of the starting points, like MultiClient and the included ModuleUpdater should prompt to install or update the required modules and after pressing enter proceed to install everything automatically. After this, you should be able to run the programs
+Then run any of the starting points, like MultiClient and the included ModuleUpdater should prompt to install or update the required modules and after pressing enter proceed to install everything automatically. After this, you should be able to run the programs. First you will want to run `gui.py update_sprites` to download the community sprite database.
 
 ## Windows
 Recommended steps
@@ -14,3 +14,4 @@ Recommended steps
  * Download and install [Visual Studio Build Tools](https://visualstudio.microsoft.com/downloads/#build-tools-for-visual-studio-2019)
    * Or go to [unoffical python packages](https://www.lfd.uci.edu/~gohlke/pythonlibs/) to download and install a precompiled bsdiff4 for your python.
  * run MultiClient.py which will prompt installation of missing modules, press enter to confirm
+ * run gui.py update_sprites to download the community sprite database
