@@ -15,3 +15,6 @@ Recommended steps
    * Or go to [unoffical python packages](https://www.lfd.uci.edu/~gohlke/pythonlibs/) to download and install a precompiled bsdiff4 for your python.
  * run MultiClient.py which will prompt installation of missing modules, press enter to confirm
  * run gui.py update_sprites to download the community sprite database
+
+## Optional Enemizer
+At https://github.com/Ijwu/Enemizer/releases you can get the latest Enemizer release, it should be dropped as "EnemizerCLI" into the root folder of the project. Alternatively, you can point the Enemizer setting in host.yaml at your Enemizer.
