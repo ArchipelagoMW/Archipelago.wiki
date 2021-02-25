@@ -3,20 +3,20 @@
 These steps should be followed in order to establish a gameplay connection with an Archipelago session.
 
 1. Client establishes WebSocket connection to Archipelago server.
-2. Server accepts connection and responds with a [[#RoomInfo]] packet.
-3. Client sends [[#Connect]] packet in order to authenticate with the server.
-4. Server validates the client's packet and responds with [[#Connected]] or [[#ConnectionRefused]].
-5. Server may send [[#ReceivedItems]] to the client, in the case that the client is missing items that are queued up for it.
-6. Server sends [[#Print]] to all players to notify them of the new client connection.
+2. Server accepts connection and responds with a [RoomInfo](#RoomInfo) packet.
+3. Client sends [Connect](#Connect) packet in order to authenticate with the server.
+4. Server validates the client's packet and responds with [Connected](#Connected) or [ConnectionRefused](#ConnectionRefused).
+5. Server may send [ReceivedItems](#ReceivedItems) to the client, in the case that the client is missing items that are queued up for it.
+6. Server sends [Print](#Print) to all players to notify them of the new client connection.
 
-In the case that the client does not authenticate properly and receives a [[#ConnectionRefused]] then the server will maintain the connection and allow for follow-up [[#Connect]] packet.
+In the case that the client does not authenticate properly and receives a [ConnectionRefused](#ConnectionRefused) then the server will maintain the connection and allow for follow-up [Connect](#Connect) packet.
 
 ## Synchronizing Items
-When the client receives a [[#ReceivedItems]] packet, if the `index` argument does not match the next index that the client expects then it is expected that the client will re-sync items with the server. This can be accomplished by sending the server a [[#Sync]] packet and then a [[#LocationChecks]] packet.
+When the client receives a [ReceivedItems](#ReceivedItems) packet, if the `index` argument does not match the next index that the client expects then it is expected that the client will re-sync items with the server. This can be accomplished by sending the server a [Sync](#Sync) packet and then a [LocationChecks](#LocationChecks) packet.
 
 Even if the client detects a desync, it can still accept the items provided in this packet to prevent gameplay interruption.
 
-When the client receives a [[#ReceivedItems]] packet and the `index` arg is `0` (zero) then the client should accept the provided `items` list as its full inventory. (Abandon previous inventory.)
+When the client receives a [ReceivedItems](#ReceivedItems) packet and the `index` arg is `0` (zero) then the client should accept the provided `items` list as its full inventory. (Abandon previous inventory.)
 
 # Archipelago Protocol Packets 
 Packets are sent between the multiworld server and client in order to sync information between them. Below is a directory of each packet. 
@@ -30,14 +30,14 @@ Example:
 
 ## (Server -> Client)
 These packets are are sent from the multiworld server to the client. They are not messages which the server accepts.
-* [[#RoomInfo]]
-* [[#ConnectionRefused]]
-* [[#Connected]]
-* [[#ReceivedItems]]
-* [[#LocationInfo]]
-* [[#RoomUpdate]]
-* [[#Print]]
-* [[#PrintJSON]]
+* [RoomInfo](#RoomInfo)
+* [ConnectionRefused](#ConnectionRefused)
+* [Connected](#Connected)
+* [ReceivedItems](#ReceivedItems)
+* [LocationInfo](#LocationInfo)
+* [RoomUpdate](#RoomUpdate)
+* [Print](#Print)
+* [PrintJSON](#PrintJSON)
 
 ### RoomInfo
 Sent to clients when they connect to an Archipelago server.
@@ -51,7 +51,7 @@ Sent to clients when they connect to an Archipelago server.
 | remaining_mode | string | `enabled`, `disabled`, `goal` |
 | hint_cost | int | The amount of points it costs to receive a hint from the server. |
 | location_check_points | int | The amount of hint points you receive per item/location check completed. ||
-| players | list\[NetworkPlayer\] | Information on the players currently connected to the server. See [[#NetworkPlayer]] for more details. |
+| players | list\[NetworkPlayer\] | Information on the players currently connected to the server. See [NetworkPlayer](#NetworkPlayer) for more details. |
 
 #### forfeit_mode
 Dictates what is allowed when it comes to a player forfeiting their run. A forfeit is an action which distributes the rest of the items in a player's run to those other players awaiting them.
@@ -80,9 +80,9 @@ Sent to clients when the connection handshake is successfully completed.
 #### Arguments
 | Name | Type | Notes |
 | ---- | ---- | ----- |
-| team | int | Your team number. See [[#NetworkPlayer]] for more info on team number. |
-| slot | int | Your slot number on your team. See [[#NetworkPlayer]] for more info on the slot number. |
-| players | list\[NetworkPlayer\] | List denoting other connected players. See [[#NetworkPlayer]] for info on the format. |
+| team | int | Your team number. See [NetworkPlayer](#NetworkPlayer) for more info on team number. |
+| slot | int | Your slot number on your team. See [NetworkPlayer](#NetworkPlayer) for more info on the slot number. |
+| players | list\[NetworkPlayer\] | List denoting other connected players. See [NetworkPlayer](#NetworkPlayer) for info on the format. |
 | missing_checks | list\[int\] | Contains ids of remaining locations that need to be checked. Useful for trackers, among other things. |
 | items_checked | list\[int\] | Contains ids of all locations that have been checked. Useful for trackers, among other things. |
 
@@ -92,19 +92,19 @@ Sent to clients when they receive an item.
 | Name | Type | Notes |
 | ---- | ---- | ----- |
 | index | int | The next empty slot in the list of items for the receiving client. |
-| items | list\[NetworkItem\] | The items which the client is receiving. See [[#NetworkItem]] for more details. |
+| items | list\[NetworkItem\] | The items which the client is receiving. See [NetworkItem](#NetworkItem) for more details. |
 
 ### LocationInfo
-Sent to clients to acknowledge a received [[#LocationScouts]] packet and responds with the item in the location(s) being scouted.
+Sent to clients to acknowledge a received [LocationScouts](#LocationScouts) packet and responds with the item in the location(s) being scouted.
 #### Arguments
 | Name | Type | Notes |
 | ---- | ---- | ----- |
-| locations | list\[NetworkItem\] | Contains list of item(s) in the location(s) scouted. See [[#Items]] for more details. |
+| locations | list\[NetworkItem\] | Contains list of item(s) in the location(s) scouted. See [Items](#Items) for more details. |
 
 ### RoomUpdate
 Sent when there is a need to update information about the present game session. Generally useful for async games.
 #### Arguments
-The arguments for RoomUpdate are identical to [[#RoomInfo]] barring one addition:
+The arguments for RoomUpdate are identical to [RoomInfo](#RoomInfo) barring one addition:
 
 | Name | Type | Notes |
 | ---- | ---- | ----- |
@@ -120,20 +120,20 @@ Sent to clients purely to display a message to the player.
 | text | string | Message to display to player. |
 
 ### PrintJSON
-Sent to clients purely to display a message to the player. This packet differs from [[#Print]] in that the data being sent with this packet allows for more configurable or specific messaging.
+Sent to clients purely to display a message to the player. This packet differs from [Print](#Print) in that the data being sent with this packet allows for more configurable or specific messaging.
 #### Arguments
 | Name | Type | Notes |
 | ---- | ---- | ----- |
-| data | list\[JSONMessagePart\] | See [[#JSONMessagePart]] for more details on this type. |
+| data | list\[JSONMessagePart\] | See [JSONMessagePart](#JSONMessagePart) for more details on this type. |
 
 ## (Client -> Server)
 These packets are sent purely from client to server. They are not accepted by clients.
 
-* [[#Connect]]
-* [[#LocationChecks]]
-* [[#LocationScouts]]
-* [[#StatusUpdate]]
-* [[#Say]]
+* [Connect](#Connect)
+* [LocationChecks](#LocationChecks)
+* [LocationScouts](#LocationScouts)
+* [StatusUpdate](#StatusUpdate)
+* [Say](#Say)
 
 ### Connect
 Sent by the client to initiate a connection to an Archipelago game session.
@@ -149,10 +149,10 @@ Sent by the client to initiate a connection to an Archipelago game session.
 | tags | list\[string\] | Denotes special features or capabilities that the sender is capable of. |
 
 #### Authentication
-Many, if not all, other packets require a successfully authenticated client. This is described in more detail in [[#Protocol Handshake]].
+Many, if not all, other packets require a successfully authenticated client. This is described in more detail in [Protocol Handshake](#Protocol Handshake).
 
 ### Sync
-Sent to server to request a [[#ReceivedItems]] packet to synchronize items.
+Sent to server to request a [ReceivedItems](#ReceivedItems) packet to synchronize items.
 #### Arguments
 No arguments necessary.
 
@@ -178,7 +178,7 @@ Sent to the server to update on the sender's status. Examples include readiness 
 #### Arguments
 | Name | Type | Notes |
 | ---- | ---- | ----- |
-| status | int | One of [[#Client States]]. Follow the link for more information. |
+| status | int | One of [Client States](#Client States). Follow the link for more information. |
 
 ### Say
 Basic chat command which sends text to the server to be distributed to other clients.
@@ -229,7 +229,7 @@ In JSON this may look like:
 ```
 
 ### JSONMessagePart
-Message nodes sent along with [[#PrintJSON]] packet to be reconstructed into a legible message. The nodes are intended to be read in the order they are listed in the packet. 
+Message nodes sent along with [PrintJSON](#PrintJSON) packet to be reconstructed into a legible message. The nodes are intended to be read in the order they are listed in the packet. 
 
 ```python
 from typing import *
@@ -245,7 +245,7 @@ Possible values for `type` include:
 * item_id
 * location_id
 
-`color` is used to denote a console color to display the message part with. This is limited to console colors due to backwards compatibility needs with games such as ALttP. Although background colors as well as foreground colors are listed, only one may be applied to a [[#JSONMessagePart]] at a time.
+`color` is used to denote a console color to display the message part with. This is limited to console colors due to backwards compatibility needs with games such as ALttP. Although background colors as well as foreground colors are listed, only one may be applied to a [JSONMessagePart](#JSONMessagePart) at a time.
 
 Color options:
 * bold
@@ -270,7 +270,7 @@ Color options:
 `text` is the content of the message part to be displayed.
 
 ### Client States
-An enumeration containing the possible client states that may be used to inform the server in [[#StatusUpdate]].
+An enumeration containing the possible client states that may be used to inform the server in [StatusUpdate](#StatusUpdate).
 
 ```python
 class CLientStatus(enum.IntEnum):
@@ -281,7 +281,7 @@ class CLientStatus(enum.IntEnum):
 ```
 
 ### NetworkVersion
-An object representing software versioning. Used in the [[#Connect]] packet to allow the client to inform the server of the Archipelago version it supports.
+An object representing software versioning. Used in the [Connect](#Connect) packet to allow the client to inform the server of the Archipelago version it supports.
 ```python
 from typing import *
 class Version(typing.NamedTuple):
