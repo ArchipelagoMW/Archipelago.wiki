@@ -21,7 +21,7 @@ When the client receives a [ReceivedItems](#ReceivedItems) packet and the `index
 # Archipelago Protocol Packets 
 Packets are sent between the multiworld server and client in order to sync information between them. Below is a directory of each packet. 
 
-Packets are simple JSON lists in which the first item is a string packet name and the second item is a dict of arguments. All packet argument types documented here refer to JSON types, unless otherwise specified.
+Packets are simple JSON lists in which any number of ordered network commands can be sent, which are objects. Each command has a "cmd" key, indicating its purpose. All packet argument types documented here refer to JSON types, unless otherwise specified.
 
 Example:
 ```javascript
