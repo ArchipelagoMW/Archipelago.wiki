@@ -25,7 +25,7 @@ Packets are simple JSON lists in which the first item is a string packet name an
 
 Example:
 ```javascript
-["RoomInfo", {"version": [4,1,0], "tags": ["WebHost"] ... }]
+[{"cmd": "RoomInfo", "version": [4,1,0], "tags": ["WebHost"] ... }]
 ```
 
 ## (Server -> Client)
