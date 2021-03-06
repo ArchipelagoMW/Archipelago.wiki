@@ -4,10 +4,12 @@ These steps should be followed in order to establish a gameplay connection with 
 
 1. Client establishes WebSocket connection to Archipelago server.
 2. Server accepts connection and responds with a [RoomInfo](#RoomInfo) packet.
-3. Client sends [Connect](#Connect) packet in order to authenticate with the server.
-4. Server validates the client's packet and responds with [Connected](#Connected) or [ConnectionRefused](#ConnectionRefused).
-5. Server may send [ReceivedItems](#ReceivedItems) to the client, in the case that the client is missing items that are queued up for it.
-6. Server sends [Print](#Print) to all players to notify them of the new client connection.
+3. Client may send a [GetDataPackage](#GetDataPackage) packet.
+4. Server sends a [DataPackage](#DataPackage) packet in return. (If the client sent GetDataPackage.)
+5. Client sends [Connect](#Connect) packet in order to authenticate with the server.
+6. Server validates the client's packet and responds with [Connected](#Connected) or [ConnectionRefused](#ConnectionRefused).
+7. Server may send [ReceivedItems](#ReceivedItems) to the client, in the case that the client is missing items that are queued up for it.
+8. Server sends [Print](#Print) to all players to notify them of the new client connection.
 
 In the case that the client does not authenticate properly and receives a [ConnectionRefused](#ConnectionRefused) then the server will maintain the connection and allow for follow-up [Connect](#Connect) packet.
 
@@ -38,6 +40,7 @@ These packets are are sent from the multiworld server to the client. They are no
 * [RoomUpdate](#RoomUpdate)
 * [Print](#Print)
 * [PrintJSON](#PrintJSON)
+* [DataPackage](#DataPackage)
 
 ### RoomInfo
 Sent to clients when they connect to an Archipelago server.
@@ -52,6 +55,7 @@ Sent to clients when they connect to an Archipelago server.
 | hint_cost | int | The amount of points it costs to receive a hint from the server. |
 | location_check_points | int | The amount of hint points you receive per item/location check completed. ||
 | players | list\[NetworkPlayer\] | Information on the players currently connected to the server. See [NetworkPlayer](#NetworkPlayer) for more details. |
+| datapackage_version | int | Data version of the data package the server will send. Used to update the client's (optional) local cache. |
 
 #### forfeit_mode
 Dictates what is allowed when it comes to a player forfeiting their run. A forfeit is an action which distributes the rest of the items in a player's run to those other players awaiting them.
@@ -126,6 +130,14 @@ Sent to clients purely to display a message to the player. This packet differs f
 | ---- | ---- | ----- |
 | data | list\[JSONMessagePart\] | See [JSONMessagePart](#JSONMessagePart) for more details on this type. |
 
+### DataPackage
+Sent to clients to provide what is known as a 'data package' which contains information to enable a client to most easily communicate with the Archipelago server. Contents include things like location id to name mappings, among others; see [Data Package Contents](#Data-Package-Contents) for more info.
+
+#### Arguments
+| Name | Type | Notes |
+| ---- | ---- | ----- |
+| data | DataPackageObject | The data package as a JSON object. More details on its contents may be found at [Data Package Contents](#Data-Package-Contents) |
+
 ## (Client -> Server)
 These packets are sent purely from client to server. They are not accepted by clients.
 
@@ -134,6 +146,7 @@ These packets are sent purely from client to server. They are not accepted by cl
 * [LocationScouts](#LocationScouts)
 * [StatusUpdate](#StatusUpdate)
 * [Say](#Say)
+* [GetDataPackage](#GetDataPackage)
 
 ### Connect
 Sent by the client to initiate a connection to an Archipelago game session.
@@ -187,6 +200,9 @@ Basic chat command which sends text to the server to be distributed to other cli
 | Name | Type | Notes |
 | ------ | ----- | ------ |
 | text | string  | Text to send to others. |
+
+### GetDataPackage
+Requests the data package from the server. Does not require client authentication. This packet requires no arguments.
 
 ## Appendix
 ### NetworkPlayer
@@ -289,3 +305,15 @@ class Version(typing.NamedTuple):
     minor: int
     build: int
 ```
+
+### Data Package Contents
+A data package is a JSON object which may contain arbitrary metadata to enable a client to interact with the Archipelago server most easily. Currently, this package is used to send ID to name mappings so that clients need not maintain their own mappings.
+
+We encourage clients to cache the data package they receive on disk, or otherwise not tied to a session. You will know when your cache is outdated if the [RoomInfo](#RoomInfo) packet or the datapackage itself denote a different version.
+
+#### Contents
+| Name | Type | Notes |
+| ------ | ----- | ------ |
+| lookup_any_location_id_to_name | dict[int, str] | Location ID lookup to human-readable location name. |
+| lookup_any_item_id_to_name | dict[int, str] | Item ID lookup to human-readable location name. |
+| version | int | Data version of the data package. |
