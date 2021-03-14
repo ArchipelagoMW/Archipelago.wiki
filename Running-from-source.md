@@ -2,7 +2,7 @@ If you just want to play and there is a [compiled version](https://github.com/Be
 
 # General
 What you'll need:
- * Python 3.7+
+ * Python 3.8+
    * with pip, which depending on platform may have to be installed separately
  * A C compiler
 
