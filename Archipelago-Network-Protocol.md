@@ -206,7 +206,7 @@ Requests the data package from the server. Does not require client authenticatio
 
 ## Appendix
 ### NetworkPlayer
-A list of lists. Each nested list denotes one player. Each nested list has three items about the player, in this order: `team`, `slot`, `alias`, `name`. `team` and `slot` are ints, `alias` and `name` are strings.
+A list of objects. Each object denotes one player. Each object has four fields about the player, in this order: `team`, `slot`, `alias`, and `name`. `team` and `slot` are ints, `alias` and `name` are strings.
 
 Each player belongs to a `team` and has a `slot`. Team numbers start at `0`. Slot numbers are unique per team and start at `1`.
 
@@ -224,15 +224,15 @@ class NetworkPlayer(NamedTuple):
 Example:
 ```js
 [
-    [0, 1, "Lord MeowsiePuss", "Meow"], 
-    [0, 2, "Doggo", "Bork"], 
-    [1, 1, "Angry Duck", "Quack"], 
-    [1, 2, "Mountain Duck", "Honk"]
+    {"team": 0, "slot": 1, "alias": "Lord MeowsiePuss", "name": "Meow"}, 
+    {"team": 0, "slot": 2, "alias": "Doggo", "name": "Bork"},
+    {"team": 1, "slot": 1, "alias": "Angry Duck", "name": "Angry Quack"},
+    {"team": 1, "slot": 2, "alias": "Mountain Duck", "name": "Honk"}
 ]
 ```
 
 ### NetworkItem
-Items that are sent over the net (in packets) use the following data structure:
+Items that are sent over the net (in packets) use the following data structure and are sent as objects:
 ```python
 class NetworkItem(typing.NamedTuple):
     item: int
@@ -241,7 +241,11 @@ class NetworkItem(typing.NamedTuple):
 ```
 In JSON this may look like:
 ```js
-[[1,1,0], [2,2,0], [3,3,0]]
+[
+    {"item": 1, "location": 1, "player": 0},
+    {"item": 2, "location": 2, "player": 0},
+    {"item": 3, "location": 3, "player": 0}
+]
 ```
 
 ### JSONMessagePart
