@@ -25,9 +25,11 @@ Packets are sent between the multiworld server and client in order to sync infor
 
 Packets are simple JSON lists in which any number of ordered network commands can be sent, which are objects. Each command has a "cmd" key, indicating its purpose. All packet argument types documented here refer to JSON types, unless otherwise specified.
 
+An object can contain the "class" key, which will tell the content data type, such as "Version" in the following example.
+
 Example:
 ```javascript
-[{"cmd": "RoomInfo", "version": {"major": 4, "minor": 1, "build": 0}, "tags": ["WebHost"] ... }]
+[{"cmd": "RoomInfo", "version": {"major": 4, "minor": 1, "build": 0, "class": "Version"}, "tags": ["WebHost"] ... }]
 ```
 
 ## (Server -> Client)
