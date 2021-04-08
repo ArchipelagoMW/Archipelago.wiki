@@ -27,7 +27,7 @@ Packets are simple JSON lists in which any number of ordered network commands ca
 
 Example:
 ```javascript
-[{"cmd": "RoomInfo", "version": [4,1,0], "tags": ["WebHost"] ... }]
+[{"cmd": "RoomInfo", "version": {"major": 4, "minor": 1, "build": 0}, "tags": ["WebHost"] ... }]
 ```
 
 ## (Server -> Client)
@@ -47,7 +47,7 @@ Sent to clients when they connect to an Archipelago server.
 #### Arguments
 | Name | Type | Notes |
 | ---- | ---- | ----- |
-| version | list\[int\] | List denoting version of server. List elements are semantic versioning compliant items of `Major`, `Minor`, `Micro` |
+| version | NetworkVersion | Object denoting the version of Archipelago which the server is running. See [NetworkVersion](#NetworkVersion) for more details. |
 | tags | list\[string\] | Denotes special features or capabilities that the sender is capable of. Example: `WebHost` |
 | password | bool | Denoted whether a password is required to join this room.|
 | forfeit_mode | string | `auto`, `enabled`, `disabled`, or `auto-enabled`. |
