@@ -58,6 +58,7 @@ Sent to clients when they connect to an Archipelago server.
 | location_check_points | int | The amount of hint points you receive per item/location check completed. ||
 | players | list\[NetworkPlayer\] | Information on the players currently connected to the server. See [NetworkPlayer](#NetworkPlayer) for more details. |
 | datapackage_version | int | Data version of the data package the server will send. Used to update the client's (optional) local cache. |
+| seed_name | str | uniquely identifying name of this generation |
 
 #### forfeit_mode
 Dictates what is allowed when it comes to a player forfeiting their run. A forfeit is an action which distributes the rest of the items in a player's run to those other players awaiting them.
