@@ -166,7 +166,7 @@ Sent by the client to initiate a connection to an Archipelago game session.
 | tags | list\[string\] | Denotes special features or capabilities that the sender is capable of. |
 
 #### Authentication
-Many, if not all, other packets require a successfully authenticated client. This is described in more detail in [Protocol Handshake](#Protocol Handshake).
+Many, if not all, other packets require a successfully authenticated client. This is described in more detail in [Archipelago Connection Handshake](#Archipelago-Connection-Handshake).
 
 ### Sync
 Sent to server to request a [ReceivedItems](#ReceivedItems) packet to synchronize items.
