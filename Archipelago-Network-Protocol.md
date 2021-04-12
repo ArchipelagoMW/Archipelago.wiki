@@ -145,6 +145,7 @@ Sent to clients to provide what is known as a 'data package' which contains info
 These packets are sent purely from client to server. They are not accepted by clients.
 
 * [Connect](#Connect)
+* [Sync](#Sync)
 * [LocationChecks](#LocationChecks)
 * [LocationScouts](#LocationScouts)
 * [StatusUpdate](#StatusUpdate)
