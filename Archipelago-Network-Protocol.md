@@ -92,6 +92,7 @@ Sent to clients when the connection handshake is successfully completed.
 | players | list\[NetworkPlayer\] | List denoting other connected players. See [NetworkPlayer](#NetworkPlayer) for info on the format. |
 | missing_checks | list\[int\] | Contains ids of remaining locations that need to be checked. Useful for trackers, among other things. |
 | items_checked | list\[int\] | Contains ids of all locations that have been checked. Useful for trackers, among other things. |
+| slot_data | dict | Contains a json object for slot related data, differs per game. Empty if not required. |
 
 ### ReceivedItems
 Sent to clients when they receive an item.
