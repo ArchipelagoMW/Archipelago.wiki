@@ -107,7 +107,7 @@ Sent to clients to acknowledge a received [LocationScouts](#LocationScouts) pack
 #### Arguments
 | Name | Type | Notes |
 | ---- | ---- | ----- |
-| locations | list\[NetworkItem\] | Contains list of item(s) in the location(s) scouted. See [Items](#Items) for more details. |
+| locations | list\[NetworkItem\] | Contains list of item(s) in the location(s) scouted. See [NetworkItem](#NetworkItem) for more details. |
 
 ### RoomUpdate
 Sent when there is a need to update information about the present game session. Generally useful for async games.
@@ -199,7 +199,7 @@ Sent to the server to update on the sender's status. Examples include readiness 
 #### Arguments
 | Name | Type | Notes |
 | ---- | ---- | ----- |
-| status | int | One of [Client States](#Client States). Follow the link for more information. |
+| status | int | One of [Client States](#Client-States). Follow the link for more information. |
 
 ### Say
 Basic chat command which sends text to the server to be distributed to other clients.
