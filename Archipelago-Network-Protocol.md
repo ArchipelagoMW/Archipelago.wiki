@@ -91,8 +91,8 @@ Sent to clients when the connection handshake is successfully completed.
 | team | int | Your team number. See [NetworkPlayer](#NetworkPlayer) for more info on team number. |
 | slot | int | Your slot number on your team. See [NetworkPlayer](#NetworkPlayer) for more info on the slot number. |
 | players | list\[NetworkPlayer\] | List denoting other connected players. See [NetworkPlayer](#NetworkPlayer) for info on the format. |
-| missing_checks | list\[int\] | Contains ids of remaining locations that need to be checked. Useful for trackers, among other things. |
-| items_checked | list\[int\] | Contains ids of all locations that have been checked. Useful for trackers, among other things. |
+| missing_locations | list\[int\] | Contains ids of remaining locations that need to be checked. Useful for trackers, among other things. |
+| checked_locations | list\[int\] | Contains ids of all locations that have been checked. Useful for trackers, among other things. |
 | slot_data | dict | Contains a json object for slot related data, differs per game. Empty if not required. |
 
 ### ReceivedItems
