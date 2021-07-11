@@ -29,7 +29,7 @@ An object can contain the "class" key, which will tell the content data type, su
 
 Example:
 ```javascript
-[{"cmd": "RoomInfo", "version": {"major": 4, "minor": 1, "build": 0, "class": "Version"}, "tags": ["WebHost"] ... }]
+[{"cmd": "RoomInfo", "version": {"major": 0, "minor": 1, "build": 3, "class": "Version"}, "tags": ["WebHost"] ... }]
 ```
 
 ## (Server -> Client)
