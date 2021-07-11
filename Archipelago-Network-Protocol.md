@@ -52,7 +52,7 @@ Sent to clients when they connect to an Archipelago server.
 | version | NetworkVersion | Object denoting the version of Archipelago which the server is running. See [NetworkVersion](#NetworkVersion) for more details. |
 | tags | list\[string\] | Denotes special features or capabilities that the sender is capable of. Example: `WebHost` |
 | password | bool | Denoted whether a password is required to join this room.|
-| forfeit_mode | string | `auto`, `enabled`, `disabled`, or `auto-enabled`. |
+| forfeit_mode | string | `auto`, `enabled`, `disabled`, `auto-enabled` or `goal`. |
 | remaining_mode | string | `enabled`, `disabled`, `goal` |
 | hint_cost | int | The amount of points it costs to receive a hint from the server. |
 | location_check_points | int | The amount of hint points you receive per item/location check completed. ||
@@ -67,6 +67,7 @@ Dictates what is allowed when it comes to a player forfeiting their run. A forfe
 * `enabled`: Denotes that players may forfeit at any time in the game.
 * `auto-enabled`: Both of the above options together.
 * `disabled`: All forfeit modes disabled.
+* `goal`: Allows for manual use of forfeit command once a player completes their goal. (Disabled until goal completion)
 
 #### remaining_mode
 Dictates what is allowed when it comes to a player querying the items remaining in their run.
