@@ -56,7 +56,7 @@ Sent to clients when they connect to an Archipelago server.
 | remaining_mode | string | `enabled`, `disabled`, `goal` |
 | hint_cost | int | The amount of points it costs to receive a hint from the server. |
 | location_check_points | int | The amount of hint points you receive per item/location check completed. ||
-| players | list\[NetworkPlayer\] | Information on the players currently connected to the server. See [NetworkPlayer](#NetworkPlayer) for more details. |
+| players | list\[NetworkPlayer\] | Sent only if the client is properly authenticated (see [Archipelago Connection Handshake](#Archipelago-Connection-Handshake)). Information on the players currently connected to the server. See [NetworkPlayer](#NetworkPlayer) for more details. |
 | datapackage_version | int | Data version of the data package the server will send. Used to update the client's (optional) local cache. |
 | seed_name | str | uniquely identifying name of this generation |
 
@@ -90,7 +90,7 @@ Sent to clients when the connection handshake is successfully completed.
 | ---- | ---- | ----- |
 | team | int | Your team number. See [NetworkPlayer](#NetworkPlayer) for more info on team number. |
 | slot | int | Your slot number on your team. See [NetworkPlayer](#NetworkPlayer) for more info on the slot number. |
-| players | list\[NetworkPlayer\] | List denoting other connected players. See [NetworkPlayer](#NetworkPlayer) for info on the format. |
+| players | list\[NetworkPlayer\] | List denoting other players in the multiworld, whether connected or not. See [NetworkPlayer](#NetworkPlayer) for info on the format. |
 | missing_locations | list\[int\] | Contains ids of remaining locations that need to be checked. Useful for trackers, among other things. |
 | checked_locations | list\[int\] | Contains ids of all locations that have been checked. Useful for trackers, among other things. |
 | slot_data | dict | Contains a json object for slot related data, differs per game. Empty if not required. |
@@ -113,11 +113,12 @@ Sent to clients to acknowledge a received [LocationScouts](#LocationScouts) pack
 ### RoomUpdate
 Sent when there is a need to update information about the present game session. Generally useful for async games.
 #### Arguments
-The arguments for RoomUpdate are identical to [RoomInfo](#RoomInfo) barring one addition:
+The arguments for RoomUpdate are identical to [RoomInfo](#RoomInfo) barring two:
 
 | Name | Type | Notes |
 | ---- | ---- | ----- |
-| hint_points | int | The client's current hint points. |
+| hint_points | int | New argument. The client's current hint points. |
+| players | list\[NetworkPlayer\] | Changed argument. Always sends all players, whether connected or not. |
 
 All arguments for this packet are optional.
 
