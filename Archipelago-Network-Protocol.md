@@ -1,3 +1,5 @@
+Note: Starting with 0.1.5 programming documentation is moving into [core repository/docs](https://github.com/ArchipelagoMW/Archipelago/tree/main/docs)
+
 # Archipelago General Client
 ## Archipelago Connection Handshake
 These steps should be followed in order to establish a gameplay connection with an Archipelago session.
