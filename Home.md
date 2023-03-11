@@ -1,6 +1,7 @@
 ### Archipelago
-You'll find written instructions in the navmenu to the right and a setup video right here:
 
-[![Instructions](http://img.youtube.com/vi/Eh3gQ_gUIG8/0.jpg)](https://www.youtube.com/watch?v=mJKEHaiyR_Y)
+Tutorials moved to [Setup Guides on Archipelago.gg](https://archipelago.gg/tutorial/).
 
-This is a wiki, so feel free to contribute with additional guides, updates and corrections.
+Check out the [readme](https://github.com/ArchipelagoMW/Archipelago/blob/main/README.md) for an overview of the project.
+
+A list of all programming/implementation docs can be found in [docs/ in the source code](https://github.com/ArchipelagoMW/Archipelago/tree/main/docs).
