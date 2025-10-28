@@ -1,5 +1,307 @@
 Sometimes we remove parts of release notes for brevity / user relevance. Here is where the unabridged versions of these release notes are posted.
 
+# 0.6.4
+
+## New Games
+
+* Choo-Choo Charles [@lgbarrere] #5287 #5442
+* Celeste (Open World) [@PoryGone] #4937 #5415 #5486
+
+## Removed Games
+
+* ArchipIDLE #5422
+
+## New maintainership
+* FF1: @Rosalie-A [@Rosalie-A] #5027
+
+## Archipelago
+
+### Core
+* Fix `get_unique_identifier` failing on missing cache folder [@duckboycool] #5322
+* Option to skip "unused" item links [@silasary] #4608
+* Drop Python 3.10 [@Berserker66] #5324
+* Add Python 3.13 support [@black-sliver] #5357 [@qwint] #5410 #5411
+* APContainer Version 7 + APWorld manifest + APWorld Builder [@Berserker66] #4516 #5261 #5340 [@NewSoupVi] #5477 #5478 #5479 [@Silvris] #5484 #5507 [@duckboycool] #5511 #5519 #5555 [@nicholassaylor] #5543 [@benny-dreamly] #5489 [@black-sliver] #5558
+* Sort unreachable advancement locations written to the spoiler [@Mysteryem] #5269
+* Crash less on loading settings with invalid apworlds [@qwint] #4438
+* Require setuptools>=75 <81 [@black-sliver] #5346 [@a-priestley] #5284
+* Fix Priority Fill *not* crashing when it should, in cases where there is no deprioritized progression [@NewSoupVi] #5363
+* Improved GER's caching of visited nodes during initialization [@Ishigh1] #5366
+* Remove lttp module requirement from generation and tests [@qwint] #5338 #5384 [@NewSoupVi] #5541
+* Adds a custom KeyError for invalid item names [@qwint] #4223
+* Rework accessibility of countdown command to prevent griefing [@Berserker66] #5463 [@silasary] #5465
+* Improve formatting on /help command [@Berserker66] #5381
+* Only store persistent changes if there are changes [@Berserker66] #5311
+* Add an "options" arg to setup_multiworld [@NewSoupVi] #5414
+* Add location count field for world to spoiler log [@duckboycool] #5440
+* Don't waste swaps by swapping two copies of the same item [@Mysteryem] #5516
+* Allow PlandoItems to be pickled [@duckboycool] #5335
+* Add a ruff.toml to the root directory [@NewSoupVi] #5259
+* Improve the description of Start Inventory [@PinkSwitch] #5460
+* Limit ItemLink Name to 16 Characters [@Exempt-Medic] #4318
+* Use `Mapping` type for adding locations/exits to Regions [@duckboycool] #5354
+
+### MultiServer
+* Validate CreateHints status arg [@qwint] #5408
+* Make it so hint_location doesn't set an automatic priority [@NewSoupVi] #4713 #5547
+* Performance and memory optimizations [@black-sliver] #5527 #5539 #5512
+
+### WebHost
+* Fix links on sitemap, switch to url_for and add test to prevent future breakage [@Berserker66] #5318
+* Redirect old tutorials to new URL [@black-sliver] #5319
+* Remove showdown.js Remnants [@nicholassaylor] #4984
+* Add a tracker api endpoint [@alwaysintreble] #1052 [@Berserker66] #5388 [@Etsuna] #5385 #5441
+* Fix Internal Server Error if parallel access to /room/* happens [@Berserker66] #5444
+* Remove team argument from tracker arguments where it's irrelevant [@Berserker66] #5272
+* Ignore Invalid Worlds in Webhost [@qwint] #5433
+* Improve user friendliness of generation failure webpage [@massimilianodelliubaldini] #4964 [@NewSoupVi] #5521
+* Fix log fetching extra characters when there is non-ascii [@black-sliver] #5515
+* Handle blank values for OptionCounters, OptionLists and OptionSets [@duckboycool] #5517 [@NewSoupVi] #5240
+* Update docutils and publish_parts parameters [@nicholassaylor] #5544 [@black-sliver] #5583
+* Fix gen timeout/exception resource handling [@black-sliver] #5540
+* Pin Flask-Compress to 1.18 for all versions of Python [@NewSoupVi] #5573 #5590
+* Fix some worlds’ images not showing in guides [@black-sliver] #5576
+
+### CI
+* Update appimage runtime and tool [@black-sliver] #5315 #5333 #5578
+* Only trigger release action for bare semver with optional suffix [@black-sliver] #5065
+* Fix peer review tag on undrafting a PR [@duckboycool] #5282
+
+### Core Tests
+* Implement pattern for filtering unittests locally [@Silvris] #5080
+* Standardize World Exclusions, Strengthen LCS Test [@Exempt-Medic] #4423
+* Gc.freeze() by default in test\benchmark\locations.py [@Mysteryem] #5055
+* Deprecate TestBase [@qwint] #5339
+* Add autogen test [@NewSoupVi, @black-sliver] #5541
+
+### Docs
+* Add deprioritized to AP API doc [@NewSoupVi] #5355
+* Add section about adding Components [@qwint] #5097
+* Add doc for shared cache [@qwint] #5129
+* Kivy Style [@Berserker66] #5425
+* More type annotation changes [@duckboycool] #5301
+* Add info about custom worlds [@duckboycool] #5510
+* APWorld docs: Make a distinction between APWorld and .apworld [@NewSoupVi] #5509
+* Update wording of "adding a game to archipelago" section on WebHost [@ScipioWright] #5457
+
+### CommonClient
+* Fix /items, /locations and /missing not working if the datapackage is local [@Berserker66] #5350
+* Move command marker to last_autofillable_command [@Jouramie] #4907
+* Fix manually connecting to a url when the username or password has a space in it [@NewSoupVi] #5528
+
+### SNI Client
+* Fix that it isnt using host.yaml settings [@threeandthreee] #5533
+
+### Launcher
+* Rework apworld install popup [@qwint] #5508
+* Newly installed custom worlds are not relative [@silasary] #4989
+
+### setup
+* New cx_freeze [@Berserker66] #5316
+* Check if the sign host is on a local network [@black-sliver] #5501
+
+### Docker
+* Feat(workflow): Implement new Github workflow for building and pushing container images [@a-priestley] #5242 [@FlitPix] #5343
+
+### Kivy
+* Re-enable settings menu [@Berserker66] #4823
+* Fix MessageBox popups [@duckboycool] #5193
+* Fix audio being completely non-functional on Linux [@NewSoupVi] #5588
+
+## Game Updates
+
+### Worlds that had archipelago.json manifest files added by their maintainers:
+* Bumper Stickers #5496
+* Celeste 64 #5486
+* DKC3 #5486
+* Jak and Daxter #5492
+* KH2 #5553 #5556
+* Mega Man 2 #5484
+* Meritous #5497
+* Muse Dash #5498
+* Noita #5483
+* OoT [@Rooby-Roo] #5536
+* Pokemon Emerald #5487
+* SA2B #5486
+* SMW #5486
+* Stardew Valley #5535
+* TUNIC #5482
+
+### Worlds that had the deprecated Utils.get_options removed by their maintainers:
+* DKC3 #5341
+* SMW #5341
+* Super Metroid #5257
+* SMZ3 #5257
+* TLOZ #5266 #5371
+
+### AHiT
+* Add Death Link amnesty options [@duckboycool] #4694
+* Fix likely unintended concatenation [@duckboycool] #5565
+* Fix death link timestamps being incorrect [@CookieCat45] #5404
+
+### ALTTP
+* Shuffle around gitignore [@Berserker66] #5307
+
+### Aquaria
+* Updating documentation to add latest clients informations [@tioui] #5438
+
+### Celeste 64
+* Logic Fixes [@PoryGone] #5417
+
+### Civilization VI
+* Add era requirements for boosts and update boost prereqs [@hesto2] #5296
+* Update for the setup instructions [@DJ-lennart] #5286
+
+### CotM
+* Correct Archipleago [@LiquidCat64] #5323
+
+### CV64
+* Fix Explosive DeathLink not working with Increase Shimmy Speed on [@LiquidCat64] #5523
+* Correct Archipleago [@LiquidCat64] #5323
+
+### DLC Quest
+* Enable multi-classification items [@benny-dreamly] #5552
+
+### DS3
+* Use yaml.safe_load [@black-sliver] #5360
+
+### Factorio
+* Allow to reconnect a timed out RCON client connection. [@CaitSith2] #5421
+
+### FF1
+* Client fix and improvement [@Rosalie-A] #5390
+* Added Deep Dungeon locations to locations.json so they exist in the datapackage [@Rosalie-A] #5392
+
+### Heretic
+* Update Steam URL [@KScl] #5304
+
+### Hollow Knight
+* Make the connecting header separate from the yaml one [@ScipioWright] #5353
+* Docs: Warn HK users not to use BepInEx [@BadMagic100] #5550 [@Fafale] #5554
+
+### Jak and Daxter
+* Fix checks getting lost if player disconnects. [@massimilianodelliubaldini] #5280
+* Close Power Cell loophole in trades test [@massimilianodelliubaldini] #5493
+
+### KDL3
+* Set goal condition before generate basic [@Silvris] #5382
+
+### KH1
+* Remove the top level client script [@NewSoupVi] #5443
+* Fix Slot 2 Level Checks description [@gaithern] #5451
+* Fix a small error in option descriptions [@esutley] #5445
+* Add specified encoding to file output from Client to avoid crashes with non ASCII characters [@gaithern] #5584
+
+### KH2
+* Fix html headers to be markdown [@JaredWeakStrike] #5305
+* Remove top level KH2Client.py [@JaredWeakStrike] #5446
+
+### Kingdom Hearts
+* Adding a bunch of new features [@gaithern] #5078
+
+### Link's Awakening DX
+* Patching fixes [@threeandthreee] #5398 #5399 #5334
+* Reorganize options page [@threeandthreee] #4851
+* Use generic slot name for slots 101+ [@threeandthreee] #5208
+* Move client out of root [@threeandthreee] #4226
+* Use start_inventory_from_pool [@threeandthreee] #4641
+* Stealing logic option [@threeandthreee] #3965
+
+### MM2
+* Set goal condition before generate basic [@Silvris] #5382
+* Fix Heat Man always being invulnerable to Atomic Fire [@Silvris] #5546
+* Fix MMLC reading [@Silvris] #5575
+
+### Muse Dash
+* Change Exception to Option Error and Update to Muse Radio FM106 [@DeamonHunter] #5374
+* Update song list to Legendary Voyage, Mystic Treasure. [@DeamonHunter] #5498
+
+### OSRS
+* Fix UT integration and various gen failures  [@FarisTheAncient] #5331
+
+### Pokemon Emerald
+* Added Pokemon Gen 3 Adjuster data [@RhenaudTheLukark] #5145
+* Fix missing fanfare address [@Zunawe] #5490
+* Set all abilities to Cacophony if all are blacklisted [@Zunawe] #5488
+
+### Pokemon Red/Blue
+* Update slotdata for Pokémon RB for trackers [@palex00] #5494
+* Add client tracking for tracker relevant events [@gerbiljames] #5495
+* Fix likely unintended concatenation [@duckboycool] #5566
+
+### Raft
+* Add Zipline Tool requirement to Engine controls blueprint [@SunnyBat] #5455
+
+### SA2B
+* Logic Fixes and Black Market Trap Name Improvements [@PoryGone] #5427
+
+### SC2
+* Content update [@Ziktofel] #5312
+* Restrict allow Orphan to missions that already require that [@Ziktofel] #5405
+* Region access rule speedups [@Salzkorn] #5426
+* Logic bugfixes [@MatthewMarinets] #5461
+* Launcher bugfixes after content merge [@MatthewMarinets] #5409
+* Fix Conviction logic for Grant Story Tech [@Ziktofel] #5419
+* [performance] change default options [@MatthewMarinets] #5424
+* Any_unit and item parent bugfixes [@MatthewMarinets] #5480
+* Fix Terran global upgrades present even if no Terran build missions are rolled [@Ziktofel] #5452
+* Add option presets [@Snarkie] #5436 #5551
+* Remove Starcraft2Client.py, update Linux instructions [@Ziktofel] #5406 #5407
+* Edited credits for sc2 worlds [@Subsourian] #5549
+
+### shapez
+* Fix floating layers logic error [@BlastSlimey] #5263
+
+### Short Hike
+* Improve setup guide docs [@BrandenEK] #5470
+
+### SMZ3
+* Fix distribution of Super Metroid prizes [@KScl] #5303
+* Fix forced fill behaviors (GT junk fill, initial Super/PB front fill) [@KScl] #5361
+
+### Stardew Valley
+* Use new asserts in tests [@Jouramie] #4621
+* Add money logic to traveling merchant [@Jouramie] #5327
+* Fixed Traveling merchant flaky test [@agilbert1412] #5434
+
+### Super Mario Land 2
+* Remove erroneous Coinsanity checks [@Alchav] #5364
+* Logic fixes [@Alchav] #5258
+
+### Terraria
+* Remove `/apstart` from Terraria docs [@Seldom-SE] #5537
+
+### Timespinner
+* Add support for spider traps from new client release [@sgrunt] #4848
+* Adds Lantern Check flags,  Missing Traps [@TriumphantBass] #5188
+* Add Boss Rando Type Options [@bendxn] #4466
+
+### TUNIC
+* The Big Refactor [@ScipioWright] #5195
+* Change non_local_items Earlier [@Exempt-Medic] #5249
+* Make the local_fill option show up on the website [@ScipioWright] #5348
+* Update name of a chest in the UT poptracker map integration [@ScipioWright] #5462
+* Fuse and Bell Shuffle [@ScipioWright] #5420
+
+### Yu-Gi-Oh! Ultimate Masters: World Championship Tournament 2006
+* Fix likely unintended concatenations causing potential bugs [@duckboycool] #5567
+
+### Zillion
+* Move `completion_condition` definition earlier [@beauxq] #5279
+
+## New Contributors
+* @Etsuna made their first contribution in #5385
+* @RhenaudTheLukark made their first contribution in #5145
+* @lgbarrere made their first contribution in #5287
+* @bendxn made their first contribution in #4466
+* @esutley made their first contribution in #5445
+* @Snarkie made their first contribution in #5436
+* @Rooby-Roo made their first contribution in #5536
+* @Fafale made their first contribution in #5554
+* @Subsourian made their first contribution in #5549
+
+**Full Changelog**: https://github.com/ArchipelagoMW/Archipelago/compare/0.6.3...0.6.4
+
 # 0.6.2
 
 ## New Games
