@@ -70,7 +70,7 @@ Sometimes we remove parts of release notes for brevity / user relevance. Here is
 ### Core Tests
 * Implement pattern for filtering unittests locally [@Silvris] #5080
 * Standardize World Exclusions, Strengthen LCS Test [@Exempt-Medic] #4423
-* Gc.freeze() by default in test\benchmark\locations.py [@Mysteryem] #5055
+* gc.freeze() by default in test\benchmark\locations.py [@Mysteryem] #5055
 * Deprecate TestBase [@qwint] #5339
 * Add autogen test [@NewSoupVi, @black-sliver] #5541
 
@@ -90,7 +90,7 @@ Sometimes we remove parts of release notes for brevity / user relevance. Here is
 * Fix manually connecting to a url when the username or password has a space in it [@NewSoupVi] #5528
 
 ### SNI Client
-* Fix that it isnt using host.yaml settings [@threeandthreee] #5533
+* Fix host.yaml settings being ignored [@threeandthreee] #5533
 
 ### Launcher
 * Rework apworld install popup [@qwint] #5508
@@ -101,7 +101,7 @@ Sometimes we remove parts of release notes for brevity / user relevance. Here is
 * Check if the sign host is on a local network [@black-sliver] #5501
 
 ### Docker
-* Feat(workflow): Implement new Github workflow for building and pushing container images [@a-priestley] #5242 [@FlitPix] #5343
+* Implement new Github workflow for building and pushing container images [@a-priestley] #5242 [@FlitPix] #5343
 
 ### Kivy
 * Re-enable settings menu [@Berserker66] #4823
@@ -136,7 +136,7 @@ Sometimes we remove parts of release notes for brevity / user relevance. Here is
 
 ### AHiT
 * Add Death Link amnesty options [@duckboycool] #4694
-* Fix likely unintended concatenation [@duckboycool] #5565
+* Fix likely unintended concatenation in valid first act table [@duckboycool] #5565
 * Fix death link timestamps being incorrect [@CookieCat45] #5404
 
 ### ALTTP
@@ -227,7 +227,7 @@ Sometimes we remove parts of release notes for brevity / user relevance. Here is
 ### Pokemon Red/Blue
 * Update slotdata for Pokémon RB for trackers [@palex00] #5494
 * Add client tracking for tracker relevant events [@gerbiljames] #5495
-* Fix likely unintended concatenation [@duckboycool] #5566
+* Fix likely unintended concatenation in entrance table [@duckboycool] #5566
 
 ### Raft
 * Add Zipline Tool requirement to Engine controls blueprint [@SunnyBat] #5455
